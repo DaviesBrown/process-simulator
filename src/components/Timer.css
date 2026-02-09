@@ -1,0 +1,71 @@
+.timer {
+  background: linear-gradient(135deg, #1a1a2e 0%, #0a0a1e 100%);
+  border: 3px solid #3a3a4e;
+  border-radius: 15px;
+  padding: 20px 40px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  min-width: 250px;
+}
+
+.timer.running {
+  border-color: #00d4ff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.timer.stopped {
+  border-color: #888;
+  opacity: 0.7;
+}
+
+.timer-label {
+  color: #888;
+  font-size: 0.9em;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.timer-display {
+  font-family: 'Orbitron', 'Share Tech Mono', monospace;
+  font-size: 3.5em;
+  font-weight: bold;
+  color: #00ff00;
+  text-shadow: 0 0 20px rgba(0, 255, 0, 0.7);
+  letter-spacing: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.timer.running .timer-display {
+  animation: timerPulse 2s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(0, 255, 0, 0.7);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(0, 255, 0, 1);
+  }
+}
+
+.timer-digit {
+  min-width: 0.6em;
+  display: inline-block;
+}
+
+.timer-separator {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0.3;
+  }
+}
