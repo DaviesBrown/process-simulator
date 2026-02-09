@@ -1,0 +1,146 @@
+/* Import Google Fonts for digital display */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a1e 0%, #1a1a2e 50%, #0a0a1e 100%);
+  color: #ffffff;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.app-header {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, transparent 100%);
+  border-bottom: 2px solid #00d4ff;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.2);
+}
+
+.app-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.5em;
+  font-weight: 900;
+  color: #00d4ff;
+  margin: 0;
+  letter-spacing: 5px;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(0, 212, 255, 1), 0 0 40px rgba(0, 212, 255, 0.5);
+  }
+}
+
+.app-subtitle {
+  color: #aaaaaa;
+  font-size: 1.1em;
+  margin-top: 10px;
+  letter-spacing: 2px;
+}
+
+.control-panel {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.top-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.start-button {
+  padding: 15px 50px;
+  background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+  border: 3px solid #00ff00;
+  border-radius: 10px;
+  color: #000000;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.5em;
+  font-weight: bold;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 255, 0, 0.4);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.start-button:hover {
+  background: linear-gradient(135deg, #00ffff 0%, #00ff00 100%);
+  box-shadow: 0 4px 25px rgba(0, 255, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.start-button:active {
+  transform: translateY(0);
+}
+
+.start-button.running {
+  background: linear-gradient(135deg, #ff6600 0%, #ff4400 100%);
+  border-color: #ff6600;
+  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.4);
+}
+
+.start-button.running:hover {
+  background: linear-gradient(135deg, #ff8800 0%, #ff6600 100%);
+  box-shadow: 0 4px 25px rgba(255, 102, 0, 0.6);
+}
+
+.gauges-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.gauge-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 1.8em;
+    letter-spacing: 3px;
+  }
+  
+  .app-subtitle {
+    font-size: 0.9em;
+  }
+  
+  .top-controls {
+    gap: 20px;
+  }
+  
+  .start-button {
+    padding: 12px 30px;
+    font-size: 1.2em;
+  }
+  
+  .gauges-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 1.5em;
+    letter-spacing: 2px;
+  }
+  
+  .control-panel {
+    padding: 20px 10px;
+  }
+}
